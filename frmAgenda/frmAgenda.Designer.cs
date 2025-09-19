@@ -161,6 +161,7 @@
             btnEliminar.Size = new Size(180, 45);
             btnEliminar.TabIndex = 3;
             btnEliminar.Text = "Eliminar";
+            btnEliminar.Click += btnEliminar_Click;
             // 
             // btnSalir
             // 

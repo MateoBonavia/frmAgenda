@@ -23,6 +23,15 @@ namespace frmAgenda
             clsConexionDb clsConexionDb = new clsConexionDb();
 
             clsConexionDb.DbConnection();
+
+            clsConexionDb.ListarDatos(dgvAgenda);
+        }
+
+        private void btnEliminar_Click(object sender, EventArgs e)
+        {
+            if (dgvAgenda.CurrentRow != null) { 
+                // TODO: Eliminar.
+            }
         }
     }
 }

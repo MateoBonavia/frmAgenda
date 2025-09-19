@@ -43,24 +43,65 @@ namespace frmAgenda
             }
         }
 
-        public void Agregar(string asunto, string fecha, string obs)
+        public bool Agregar(string asunto, DateTime fecha, string obs)
         {
-            //Creo en memoria el objeto
-            comandoBaseDatos = new SqlCommand();
-            // Cargo la conexion a la base
-            comandoBaseDatos.Connection = coneccionBaseDatos;
+            bool exito = false;
+            try
+            {
+                //Creo en memoria el objeto
+                comandoBaseDatos = new SqlCommand();
+                // Cargo la conexion a la base
+                comandoBaseDatos.Connection = coneccionBaseDatos;
 
-            // Dar indicaciones que quiero hacer en la db
-            comandoBaseDatos.CommandType = System.Data.CommandType.Text;
-            // sentencia SQL para consultar la base
-            comandoBaseDatos.CommandText = "INSERT INTO Actividades (Asunto, Fechas, Observacion) " + "VALUES (@Asunto, @Fecha, @Observacion)";
+                // Dar indicaciones que quiero hacer en la db
+                comandoBaseDatos.CommandType = System.Data.CommandType.Text;
+                // sentencia SQL para consultar la base
+                comandoBaseDatos.CommandText = "INSERT INTO Actividades (Asunto, Fechas, Observacion) " + "VALUES (@Asunto, @Fecha, @Observacion)";
 
-            // Cargar parámetros
-            comandoBaseDatos.Parameters.AddWithValue("@Asunto", asunto);
-            comandoBaseDatos.Parameters.AddWithValue("@Fecha", fecha);
-            comandoBaseDatos.Parameters.AddWithValue("@Observacion", obs);
+                DateTime fechaConHora = new DateTime(fecha.Year, fecha.Month, fecha.Day, 12, 0, 0);
 
-            comandoBaseDatos.ExecuteNonQuery();
+                // Cargar parámetros
+                comandoBaseDatos.Parameters.AddWithValue("@Asunto", asunto);
+                comandoBaseDatos.Parameters.AddWithValue("@Fecha", fechaConHora);
+                comandoBaseDatos.Parameters.AddWithValue("@Observacion", obs);
+
+                comandoBaseDatos.ExecuteNonQuery();
+                exito = true;
+            }
+            catch (Exception e)
+            {
+                MessageBox.Show(e.Message);
+            }
+
+            return exito;
+        }
+
+        public void ListarDatos(DataGridView dgvActividades)
+        {
+            try
+            {
+                //Creo en memoria el objeto
+                comandoBaseDatos = new SqlCommand();
+                // Cargo la conexion a la base
+                comandoBaseDatos.Connection = coneccionBaseDatos;
+
+                // Dar indicaciones que quiero hacer en la db
+                comandoBaseDatos.CommandType = System.Data.CommandType.Text;
+                // sentencia SQL para consultar la base
+                comandoBaseDatos.CommandText = comandoBaseDatos.CommandText = "SELECT * FROM Actividades";
+                lectorDataReader = comandoBaseDatos.ExecuteReader();
+
+                dgvActividades.Rows.Clear();
+
+                while (lectorDataReader.Read())
+                {
+                    dgvActividades.Rows.Add(lectorDataReader[1], lectorDataReader[2], lectorDataReader[3]);
+                }
+            }
+            catch (Exception e)
+            {
+                MessageBox.Show(e.Message);
+            }
         }
     }
 }

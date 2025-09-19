@@ -36,7 +36,19 @@ namespace frmAgenda
 
             clsConexionDb.DbConnection();
 
-            clsConexionDb.Agregar(txtActividadAgregar.Text, dtpFechaAgregar.Text, txtObsAgregar.Text);
+            bool exito = clsConexionDb.Agregar(txtActividadAgregar.Text, dtpFechaAgregar.Value, txtObsAgregar.Text);
+
+            if (exito)
+            {
+                MessageBox.Show("Actividad agregada correctamente");
+                txtActividadAgregar.Text = "";
+                txtObsAgregar.Text = "";
+                dtpFechaAgregar.Value = DateTime.Now;
+            }
+            else
+            {
+                MessageBox.Show("Error al agregar la actividad");
+            }
         }
 
         // Verificar si los capos de actividad y fecha estan completos.
