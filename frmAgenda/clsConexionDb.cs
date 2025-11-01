@@ -6,21 +6,20 @@ using System.Threading.Tasks;
 using System.Data.Sql;
 using System.Data.SqlClient;
 using static System.Runtime.InteropServices.JavaScript.JSType;
+using System.Data.OleDb;
 
 namespace frmAgenda
 {
     internal class clsConexionDb
     {
-        string cadenaConexion = "Server=localhost;Database=Agenda;Trusted_Connection=True";
-        //conector
-        SqlConnection coneccionBaseDatos;
-        //OleDbConnection coneccionBaseDatos;
-        //comando
-        SqlCommand comandoBaseDatos;
-        //OleDbCommand comandoBaseDatos;
-
+        //cadena de conexion
+        string cadenaConexion = "Provider=Microsoft.ACE.OLEDB.12.0;Data Source=../../../db/dbAgenda.accdb";
+        //SqlConnection coneccionBaseDatos;
+        OleDbConnection coneccionBaseDatos;
+        //SqlCommand comandoBaseDatos;
+        OleDbCommand comandoBaseDatos;
         //OleDbDataReader lectorDataReader;
-        SqlDataReader lectorDataReader;
+        OleDbDataReader dataReader;
 
         public string nombreBaseDeDatos;
 
@@ -28,8 +27,7 @@ namespace frmAgenda
         {
             try
             {
-                //coneccionBaseDatos = new SqlConnection(cadenaConexion);
-                coneccionBaseDatos = new SqlConnection(cadenaConexion);
+                coneccionBaseDatos = new OleDbConnection(cadenaConexion);
 
                 nombreBaseDeDatos = coneccionBaseDatos.Database;
 
@@ -43,60 +41,88 @@ namespace frmAgenda
             }
         }
 
-        public bool Agregar(string asunto, DateTime fecha, string obs)
+        public void Agregar(string asunto, DateTime fecha, string obs)
         {
-            bool exito = false;
+            int id = 1;
             try
             {
-                //Creo en memoria el objeto
-                comandoBaseDatos = new SqlCommand();
                 // Cargo la conexion a la base
+                coneccionBaseDatos = new OleDbConnection(cadenaConexion);
+
+                // Abro la conexion.
+                coneccionBaseDatos.Open();
+                comandoBaseDatos = new OleDbCommand();
                 comandoBaseDatos.Connection = coneccionBaseDatos;
 
-                // Dar indicaciones que quiero hacer en la db
-                comandoBaseDatos.CommandType = System.Data.CommandType.Text;
-                // sentencia SQL para consultar la base
-                comandoBaseDatos.CommandText = "INSERT INTO Actividades (Asunto, Fechas, Observacion) " + "VALUES (@Asunto, @Fecha, @Observacion)";
+                // Comando a ejecutar paraconseguir el ultimo id.
+                comandoBaseDatos.CommandText = "SELECT MAX(IdActividad) FROM Actividades;";
+                dataReader = comandoBaseDatos.ExecuteReader();
 
-                DateTime fechaConHora = new DateTime(fecha.Year, fecha.Month, fecha.Day, 12, 0, 0);
+                if (dataReader.Read())
+                {
+                    if (dataReader[0] != DBNull.Value)
+                    {
+                        id = Convert.ToInt32(dataReader[0]) + 1;
+                    }
+                }
+                dataReader.Close();
 
-                // Cargar parámetros
-                comandoBaseDatos.Parameters.AddWithValue("@Asunto", asunto);
-                comandoBaseDatos.Parameters.AddWithValue("@Fecha", fechaConHora);
-                comandoBaseDatos.Parameters.AddWithValue("@Observacion", obs);
-
+                // Comando a ejecutar para agregar.
+                comandoBaseDatos.CommandText = $"INSERT INTO Actividades ([IdActividad], [Asunto], [Fecha], [Observación]) " +
+                               $"VALUES ({id}, '{asunto}', #{fecha.ToString("MM/dd/yyyy HH:mm:ss")}#, '{obs}')";
                 comandoBaseDatos.ExecuteNonQuery();
-                exito = true;
+                MessageBox.Show("Actividad agregada con éxito.");
             }
             catch (Exception e)
             {
                 MessageBox.Show(e.Message);
             }
-
-            return exito;
         }
 
         public void ListarDatos(DataGridView dgvActividades)
         {
             try
             {
-                //Creo en memoria el objeto
-                comandoBaseDatos = new SqlCommand();
                 // Cargo la conexion a la base
+                coneccionBaseDatos = new OleDbConnection(cadenaConexion);
+
+                // Abro la conexion.
+                coneccionBaseDatos.Open();
+                comandoBaseDatos = new OleDbCommand();
                 comandoBaseDatos.Connection = coneccionBaseDatos;
 
-                // Dar indicaciones que quiero hacer en la db
-                comandoBaseDatos.CommandType = System.Data.CommandType.Text;
-                // sentencia SQL para consultar la base
-                comandoBaseDatos.CommandText = comandoBaseDatos.CommandText = "SELECT * FROM Actividades";
-                lectorDataReader = comandoBaseDatos.ExecuteReader();
+                // Comando a ejecutar.
+                comandoBaseDatos.CommandText = "SELECT * FROM Actividades";
+                dataReader = comandoBaseDatos.ExecuteReader();
 
-                dgvActividades.Rows.Clear();
-
-                while (lectorDataReader.Read())
+                while (dataReader.Read())
                 {
-                    dgvActividades.Rows.Add(lectorDataReader[1], lectorDataReader[2], lectorDataReader[3]);
+                    dgvActividades.Rows.Add(dataReader[0], dataReader[1], dataReader[2], dataReader[3]);
                 }
+            }
+            catch (Exception e)
+            {
+                MessageBox.Show(e.Message);
+            }
+        }
+
+        public void Eliminar(Int32 id)
+        {
+            try
+            {
+                // Cargo la conexion a la base
+                coneccionBaseDatos = new OleDbConnection(cadenaConexion);
+
+                // Abro la conexion.
+                coneccionBaseDatos.Open();
+                comandoBaseDatos = new OleDbCommand();
+                comandoBaseDatos.Connection = coneccionBaseDatos;
+
+                // Comando a ejecutar.
+                comandoBaseDatos.CommandText = $"DELETE FROM Actividades WHERE [IdActividad] = {id}";
+                comandoBaseDatos.ExecuteNonQuery();
+
+                MessageBox.Show("Actividad eliminada con éxito.");
             }
             catch (Exception e)
             {

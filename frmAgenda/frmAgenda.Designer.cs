@@ -40,12 +40,13 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmAgenda));
             lblTitle = new Guna.UI2.WinForms.Guna2HtmlLabel();
             dgvAgenda = new Guna.UI2.WinForms.Guna2DataGridView();
-            asunto = new DataGridViewTextBoxColumn();
-            fecha = new DataGridViewTextBoxColumn();
-            observacion = new DataGridViewTextBoxColumn();
             btnAgregar = new Guna.UI2.WinForms.Guna2Button();
             btnEliminar = new Guna.UI2.WinForms.Guna2Button();
             btnSalir = new Guna.UI2.WinForms.Guna2Button();
+            id = new DataGridViewTextBoxColumn();
+            asunto = new DataGridViewTextBoxColumn();
+            fecha = new DataGridViewTextBoxColumn();
+            observacion = new DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)dgvAgenda).BeginInit();
             SuspendLayout();
             // 
@@ -53,10 +54,10 @@
             // 
             lblTitle.BackColor = Color.Transparent;
             lblTitle.Font = new Font("Consolas", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblTitle.Location = new Point(180, 13);
+            lblTitle.Location = new Point(274, 6);
             lblTitle.Margin = new Padding(3, 4, 3, 4);
             lblTitle.Name = "lblTitle";
-            lblTitle.Size = new Size(255, 26);
+            lblTitle.Size = new Size(297, 33);
             lblTitle.TabIndex = 0;
             lblTitle.Text = "Agenda de Actividades";
             // 
@@ -74,7 +75,7 @@
             dgvAgenda.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgvAgenda.ColumnHeadersHeight = 20;
             dgvAgenda.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.EnableResizing;
-            dgvAgenda.Columns.AddRange(new DataGridViewColumn[] { asunto, fecha, observacion });
+            dgvAgenda.Columns.AddRange(new DataGridViewColumn[] { id, asunto, fecha, observacion });
             dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle3.BackColor = Color.White;
             dataGridViewCellStyle3.Font = new Font("Consolas", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
@@ -87,7 +88,9 @@
             dgvAgenda.Location = new Point(12, 46);
             dgvAgenda.Name = "dgvAgenda";
             dgvAgenda.RowHeadersVisible = false;
-            dgvAgenda.Size = new Size(631, 260);
+            dgvAgenda.RowHeadersWidth = 51;
+            dgvAgenda.RowTemplate.Height = 25;
+            dgvAgenda.Size = new Size(788, 410);
             dgvAgenda.TabIndex = 1;
             dgvAgenda.ThemeStyle.AlternatingRowsStyle.BackColor = Color.White;
             dgvAgenda.ThemeStyle.AlternatingRowsStyle.Font = null;
@@ -111,23 +114,6 @@
             dgvAgenda.ThemeStyle.RowsStyle.SelectionBackColor = Color.FromArgb(231, 229, 255);
             dgvAgenda.ThemeStyle.RowsStyle.SelectionForeColor = Color.FromArgb(71, 69, 94);
             // 
-            // asunto
-            // 
-            asunto.HeaderText = "Asunto";
-            asunto.Name = "asunto";
-            // 
-            // fecha
-            // 
-            fecha.HeaderText = "Fecha";
-            fecha.Name = "fecha";
-            fecha.ReadOnly = true;
-            // 
-            // observacion
-            // 
-            observacion.HeaderText = "Observación";
-            observacion.Name = "observacion";
-            observacion.ReadOnly = true;
-            // 
             // btnAgregar
             // 
             btnAgregar.CustomizableEdges = customizableEdges1;
@@ -137,7 +123,7 @@
             btnAgregar.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
             btnAgregar.Font = new Font("Segoe UI", 9F);
             btnAgregar.ForeColor = Color.White;
-            btnAgregar.Location = new Point(26, 323);
+            btnAgregar.Location = new Point(12, 462);
             btnAgregar.Name = "btnAgregar";
             btnAgregar.ShadowDecoration.CustomizableEdges = customizableEdges2;
             btnAgregar.Size = new Size(180, 45);
@@ -155,7 +141,7 @@
             btnEliminar.FillColor = Color.IndianRed;
             btnEliminar.Font = new Font("Segoe UI", 9F);
             btnEliminar.ForeColor = Color.White;
-            btnEliminar.Location = new Point(238, 323);
+            btnEliminar.Location = new Point(326, 462);
             btnEliminar.Name = "btnEliminar";
             btnEliminar.ShadowDecoration.CustomizableEdges = customizableEdges4;
             btnEliminar.Size = new Size(180, 45);
@@ -172,7 +158,7 @@
             btnSalir.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
             btnSalir.Font = new Font("Segoe UI", 9F);
             btnSalir.ForeColor = Color.White;
-            btnSalir.Location = new Point(448, 323);
+            btnSalir.Location = new Point(620, 462);
             btnSalir.Name = "btnSalir";
             btnSalir.ShadowDecoration.CustomizableEdges = customizableEdges6;
             btnSalir.Size = new Size(180, 45);
@@ -180,11 +166,41 @@
             btnSalir.Text = "Salir";
             btnSalir.Click += btnSalir_Click;
             // 
+            // id
+            // 
+            id.FillWeight = 106.951874F;
+            id.HeaderText = "id";
+            id.MinimumWidth = 6;
+            id.Name = "id";
+            // 
+            // asunto
+            // 
+            asunto.FillWeight = 97.68271F;
+            asunto.HeaderText = "Asunto";
+            asunto.MinimumWidth = 6;
+            asunto.Name = "asunto";
+            // 
+            // fecha
+            // 
+            fecha.FillWeight = 97.68271F;
+            fecha.HeaderText = "Fecha";
+            fecha.MinimumWidth = 6;
+            fecha.Name = "fecha";
+            fecha.ReadOnly = true;
+            // 
+            // observacion
+            // 
+            observacion.FillWeight = 97.68271F;
+            observacion.HeaderText = "Observación";
+            observacion.MinimumWidth = 6;
+            observacion.Name = "observacion";
+            observacion.ReadOnly = true;
+            // 
             // frmAgenda
             // 
-            AutoScaleDimensions = new SizeF(8F, 18F);
+            AutoScaleDimensions = new SizeF(10F, 22F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(655, 388);
+            ClientSize = new Size(812, 519);
             Controls.Add(btnSalir);
             Controls.Add(btnEliminar);
             Controls.Add(btnAgregar);
@@ -206,11 +222,12 @@
 
         private Guna.UI2.WinForms.Guna2HtmlLabel lblTitle;
         private Guna.UI2.WinForms.Guna2DataGridView dgvAgenda;
-        private DataGridViewTextBoxColumn asunto;
-        private DataGridViewTextBoxColumn fecha;
-        private DataGridViewTextBoxColumn observacion;
         private Guna.UI2.WinForms.Guna2Button btnAgregar;
         private Guna.UI2.WinForms.Guna2Button btnEliminar;
         private Guna.UI2.WinForms.Guna2Button btnSalir;
+        private DataGridViewTextBoxColumn id;
+        private DataGridViewTextBoxColumn asunto;
+        private DataGridViewTextBoxColumn fecha;
+        private DataGridViewTextBoxColumn observacion;
     }
 }
